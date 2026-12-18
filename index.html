@@ -1,15 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09051d">
+<meta name="description" content="MINI ISS MIMI — Animación. Plataforma educativa interactiva.">
 <title>MINI ISS MIMI — ANIMACIÓN</title>
 
 <style>
 :root{
   --bg:#070414;
-  --panel:rgba(18,13,48,.78);
+  --panel:rgba(18,13,48,.88);
   --line:rgba(91,224,255,.27);
   --cyan:#62eaff;
   --pink:#ff4fa3;
@@ -50,7 +51,6 @@ body{
   background-size:310px 270px;
   animation-duration:110s;
   opacity:.3;
-  transform:scale(1.2);
 }
 
 @keyframes drift{
@@ -87,11 +87,9 @@ header{
 
 nav{
   display:flex;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
 }
-
-a{color:var(--cyan)}
 
 nav a{
   font-size:.86rem;
@@ -117,7 +115,6 @@ main{
   place-items:center;
   text-align:center;
   padding:70px 10px 50px;
-  position:relative;
 }
 
 .orb{
@@ -243,7 +240,7 @@ main{
 .step{
   margin:20px 0;
   scroll-margin-top:90px;
-  transition:border-color .3s,box-shadow .3s;
+  transition:.3s;
 }
 
 .step.active{
@@ -313,7 +310,7 @@ main{
 }
 
 .progress-wrap{
-  height:7px;
+  height:8px;
   background:#ffffff16;
   border-radius:99px;
   overflow:hidden;
@@ -324,7 +321,7 @@ main{
   height:100%;
   width:0;
   background:linear-gradient(90deg,var(--cyan),var(--pink));
-  transition:width .3s;
+  transition:width .4s;
 }
 
 .controls{
@@ -379,12 +376,6 @@ main{
 
 .instruction b{color:var(--cyan)}
 
-input[type=checkbox]{
-  accent-color:#62eaff;
-  width:17px;
-  height:17px;
-}
-
 .links{
   display:flex;
   gap:12px;
@@ -429,6 +420,51 @@ footer{
   font-size:.85rem;
 }
 
+/* INTERACTIVIDAD */
+
+.interactive{
+  margin-top:20px;
+  padding:17px;
+  background:#09061d99;
+  border:1px solid #62eaff35;
+  border-radius:15px;
+}
+
+.interactive h4{
+  color:var(--cyan);
+  margin:0 0 12px;
+}
+
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:12px;
+  margin:8px 0;
+  color:white;
+  background:#171333;
+  border:1px solid #ffffff22;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.quiz-option:hover{
+  border-color:var(--cyan);
+  background:#173047;
+}
+
+.quiz-feedback{
+  margin-top:12px;
+  line-height:1.5;
+  color:var(--cyan);
+}
+
+.completed{
+  border-color:#62eaff!important;
+}
+
+/* ASISTENTE */
+
 #shipButton{
   position:fixed;
   right:20px;
@@ -453,8 +489,8 @@ footer{
   position:fixed;
   right:18px;
   bottom:100px;
-  width:min(370px,calc(100vw - 36px));
-  height:min(540px,70vh);
+  width:min(390px,calc(100vw - 36px));
+  height:min(590px,75vh);
   z-index:30;
   display:none;
   flex-direction:column;
@@ -465,7 +501,15 @@ footer{
   overflow:hidden;
 }
 
-.chat.open{display:flex}
+.chat.open{
+  display:flex;
+  animation:chatIn .25s ease;
+}
+
+@keyframes chatIn{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
 
 .chathead{
   padding:15px;
@@ -496,9 +540,9 @@ footer{
 .bubble{
   padding:11px 13px;
   border-radius:13px;
-  line-height:1.5;
+  line-height:1.55;
   font-size:.92rem;
-  max-width:92%;
+  max-width:94%;
   white-space:pre-wrap;
 }
 
@@ -520,6 +564,8 @@ footer{
   flex-wrap:wrap;
   padding:8px 10px;
   border-top:1px solid #ffffff12;
+  max-height:105px;
+  overflow-y:auto;
 }
 
 .suggestions button{
@@ -563,6 +609,19 @@ footer{
   cursor:pointer;
 }
 
+.chat-tools{
+  display:flex;
+  justify-content:space-between;
+  padding:5px 12px;
+  color:var(--muted);
+  font-size:.72rem;
+}
+
+.typing{
+  color:var(--cyan);
+  font-size:.8rem;
+}
+
 @media(max-width:720px){
   nav{display:none}
   .grid{grid-template-columns:1fr}
@@ -582,6 +641,7 @@ footer{
 </head>
 
 <body>
+
 <div id="stars"></div>
 <div id="stars2"></div>
 
@@ -603,39 +663,47 @@ footer{
 <main>
 
 <!-- PORTADA -->
+
 <section class="hero" id="inicio">
   <div>
     <div class="orb">🛰️</div>
-    <div class="eyebrow">Misión de construcción · Expedición 02</div>
 
-    <h1>Construye tu<br>Mini ISS Mimic</h1>
+    <div class="eyebrow">
+      EXPLORACIÓN ESPACIAL · MINI ISS MIMI
+    </div>
+
+    <h1>MINI ISS<br>MIMI</h1>
 
     <p>
-      Explora el proceso de construcción: desde conocer la impresión 3D
-      y diseñar en Tinkercad, hasta preparar los archivos y ensamblar
-      las piezas del proyecto.
+      Explora, aprende y descubre el universo de la animación
+      y la fabricación digital mediante experiencias interactivas,
+      videos educativos y herramientas de aprendizaje.
     </p>
 
     <button class="btn" id="startMission">
-      🚀 Iniciar misión
+      🚀 Iniciar experiencia
     </button>
   </div>
 </section>
 
-<!-- EQUIPO DOCENTE -->
+<!-- DOCENTES -->
+
 <section id="equipo" class="panel" style="margin:0 auto 28px">
+
   <div class="section-title">
     <span>INFORMACIÓN DEL PROYECTO</span>
     <h2>Equipo docente</h2>
-    <p>Material didáctico de Mini ISS Mimic — Unidad 2: Construcción.</p>
+    <p>Proyecto educativo MINI ISS MIMI.</p>
   </div>
 
   <p style="color:var(--muted);line-height:1.7">
-    En esta unidad conocerás el proceso de construcción del Mini ISS Mimic,
-    desde el diseño digital hasta la preparación y el ensamble de sus piezas.
+    En este espacio conocerás diferentes herramientas y procedimientos
+    relacionados con el diseño tridimensional, la fabricación digital
+    y el desarrollo de proyectos.
   </p>
 
   <div class="grid">
+
     <div class="teacher-card">
       <h3>Dra. Liz Rocío Esperanza Escobar Moreno</h3>
       <p>Equipo docente del proyecto Mini ISS Mimic.</p>
@@ -650,15 +718,18 @@ footer{
       <h3>Mtro. Daniel Rigel Meza Díaz</h3>
       <p>Equipo docente del proyecto Mini ISS Mimic.</p>
     </div>
+
   </div>
 </section>
 
 <!-- PROGRESO -->
+
 <section id="ruta" class="panel">
+
   <div class="section-title">
-    <span>ESTADO DE LA MISIÓN</span>
-    <h2>Ruta de construcción</h2>
-    <p>Explora los cinco módulos para completar la misión.</p>
+    <span>ESTADO DE EXPLORACIÓN</span>
+    <h2>Ruta de aprendizaje</h2>
+    <p>Explora los cinco módulos para completar la experiencia.</p>
   </div>
 
   <div class="progress-wrap">
@@ -672,21 +743,26 @@ footer{
       ↻ Reiniciar progreso
     </button>
   </div>
+
 </section>
 
 <!-- MÓDULOS -->
+
 <section id="pasos">
 
   <div class="section-title">
-    <span>BITÁCORA TÉCNICA</span>
-    <h2>Los cinco módulos</h2>
+    <span>BITÁCORA DIGITAL</span>
+    <h2>Explora los módulos</h2>
     <p>
-      Cada módulo incluye su video, indicaciones y controles de narración.
+      Aprende con videos, narraciones, actividades y preguntas
+      interactivas.
     </p>
   </div>
 
-  <!-- MÓDULO 1 -->
+  <!-- PASO 1 -->
+
   <article class="panel step" id="step1">
+
     <div class="stephead">
       <div class="num">01</div>
       <div>
@@ -697,8 +773,8 @@ footer{
 
     <p>
       Conoce el funcionamiento general de una impresora 3D y cómo
-      transforma un diseño digital en un objeto físico mediante la
-      fabricación por capas.
+      transforma un diseño digital en un objeto físico mediante
+      la fabricación por capas.
     </p>
 
     <div class="video">
@@ -707,13 +783,45 @@ footer{
         title="Paso 1: impresión 3D"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="interactive">
+      <h4>🔬 Conceptos importantes</h4>
+      <ul>
+        <li>La impresión 3D es un proceso de fabricación aditiva.</li>
+        <li>El objeto se construye mediante capas sucesivas.</li>
+        <li>El diseño digital determina la geometría del objeto.</li>
+        <li>El filamento es uno de los materiales utilizados.</li>
+        <li>La impresora interpreta instrucciones generadas por un laminador.</li>
+      </ul>
+    </div>
+
+    <div class="interactive quiz">
+      <h4>🧠 Comprueba lo aprendido</h4>
+      <p>¿Cómo se construye un objeto mediante impresión 3D?</p>
+
+      <button class="quiz-option" data-correct="false">
+        A) Mediante el corte de una pieza completa.
+      </button>
+
+      <button class="quiz-option" data-correct="true">
+        B) Mediante la fabricación de capas sucesivas.
+      </button>
+
+      <button class="quiz-option" data-correct="false">
+        C) Mediante la unión de componentes electrónicos.
+      </button>
+
+      <div class="quiz-feedback"></div>
     </div>
 
     <div class="narration-box">
-      <label for="voiceSelect">Voz para este módulo:</label>
+      <label>Voz para este módulo:</label>
       <br><br>
-      <select class="voiceSelect" id="voiceSelect">
+
+      <select class="voiceSelect">
         <option value="">Automática · español preferente</option>
       </select>
 
@@ -724,14 +832,17 @@ footer{
         <button class="btn next-step" data-step="0">Siguiente módulo →</button>
       </div>
 
-      <p class="narration-status" id="status0" aria-live="polite">
+      <p class="narration-status" id="status0">
         Módulo listo para escuchar.
       </p>
     </div>
+
   </article>
 
-  <!-- MÓDULO 2 -->
+  <!-- PASO 2 -->
+
   <article class="panel step" id="step2">
+
     <div class="stephead">
       <div class="num">02</div>
       <div>
@@ -741,8 +852,8 @@ footer{
     </div>
 
     <p>
-      Aprende a entrar a Tinkercad, crear o abrir tu cuenta, localizar
-      tus diseños y comenzar un proyecto 3D.
+      Aprende a entrar a Tinkercad, crear o abrir tu cuenta,
+      localizar tus diseños y comenzar un proyecto tridimensional.
     </p>
 
     <div class="video">
@@ -751,12 +862,50 @@ footer{
         title="Paso 2: Tinkercad"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="interactive">
+      <h4>💻 ¿Qué es Tinkercad?</h4>
+
+      <p>
+        <b>Tinkercad</b> es una plataforma de Autodesk que permite
+        crear diseños tridimensionales desde el navegador.
+      </p>
+
+      <ul>
+        <li>Permite trabajar con figuras geométricas.</li>
+        <li>Incluye herramientas para mover, girar y escalar objetos.</li>
+        <li>Permite combinar diferentes figuras.</li>
+        <li>Ofrece herramientas de agrupación y perforación.</li>
+        <li>Permite exportar diseños en formato STL.</li>
+      </ul>
+    </div>
+
+    <div class="interactive quiz">
+      <h4>🧠 Comprueba lo aprendido</h4>
+      <p>¿Para qué sirve principalmente Tinkercad en este proyecto?</p>
+
+      <button class="quiz-option" data-correct="false">
+        A) Para editar videos.
+      </button>
+
+      <button class="quiz-option" data-correct="true">
+        B) Para diseñar modelos tridimensionales.
+      </button>
+
+      <button class="quiz-option" data-correct="false">
+        C) Para controlar directamente el sistema operativo.
+      </button>
+
+      <div class="quiz-feedback"></div>
     </div>
 
     <div class="narration-box">
       <label>Voz para este módulo:</label>
       <br><br>
+
       <select class="voiceSelect">
         <option value="">Automática · español preferente</option>
       </select>
@@ -768,18 +917,21 @@ footer{
         <button class="btn next-step" data-step="1">Siguiente módulo →</button>
       </div>
 
-      <p class="narration-status" id="status1" aria-live="polite">
+      <p class="narration-status" id="status1">
         Módulo listo para escuchar.
       </p>
     </div>
+
   </article>
 
-  <!-- MÓDULO 3 -->
+  <!-- PASO 3 -->
+
   <article class="panel step" id="step3">
+
     <div class="stephead">
       <div class="num">03</div>
       <div>
-        <small>Paso 3 · Modelado en Tinkercad</small>
+        <small>Paso 3 · Modelado</small>
         <h3>Construcción y exportación del llavero</h3>
       </div>
     </div>
@@ -795,7 +947,8 @@ footer{
         title="Paso 3: modelado del llavero"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
+        allowfullscreen>
+      </iframe>
     </div>
 
     <h3 style="color:var(--cyan);margin-top:22px">
@@ -803,43 +956,82 @@ footer{
     </h3>
 
     <div class="procedure">
+
       <div class="instruction">
-        1. <b>Preparar el proyecto:</b> renombrar el proyecto a Llavero
-        y utilizar el cubo de vistas para navegar por el espacio de trabajo.
+        1. <b>Preparar el proyecto:</b>
+        renombrar el proyecto a Llavero y utilizar el cubo de vistas
+        para navegar por el espacio de trabajo.
       </div>
 
       <div class="instruction">
-        2. <b>Crear la base:</b> arrastrar un cubo rojo
-        (Longitud 70, Anchura 20, Altura 5), duplicarlo 3 veces
-        y ajustar el rectángulo central a 5 mm de ancho por 7 mm de alto.
+        2. <b>Crear la base:</b>
+        arrastrar un cubo rojo (Longitud 70, Anchura 20, Altura 5),
+        duplicarlo 3 veces y ajustar el rectángulo central a
+        5 mm de ancho por 7 mm de alto.
       </div>
 
       <div class="instruction">
-        3. <b>Colocar barras:</b> insertar un cubo
-        (45 × 5 × 7 mm), duplicar la barra y acomodarla en los extremos.
+        3. <b>Colocar barras:</b>
+        insertar un cubo (45 × 5 × 7 mm), duplicar la barra
+        y acomodarla en los extremos.
       </div>
 
       <div class="instruction">
-        4. <b>Primer cilindro:</b> en vista lateral izquierda,
-        insertar un cilindro, rotarlo -90°, ajustar
-        (15 mm de largo × 5 mm) y unir revisando con zoom y el cubo de vistas.
+        4. <b>Primer cilindro:</b>
+        en vista lateral izquierda, insertar un cilindro,
+        rotarlo -90°, ajustar (15 mm de largo × 5 mm)
+        y unir revisando con zoom y el cubo de vistas.
       </div>
 
       <div class="instruction">
-        5. <b>Perforación:</b> en vista frontal, insertar un cilindro
-        rotado -90° (20 mm × 2.30 mm), cambiarlo a rojo,
-        atravesar el otro cilindro, convertirlo a Hueco y aplicar Grupo.
+        5. <b>Perforación:</b>
+        en vista frontal, insertar un cilindro rotado -90°
+        (20 mm × 2.30 mm), cambiarlo a rojo, atravesar
+        el otro cilindro, convertirlo a Hueco y aplicar Grupo.
       </div>
 
       <div class="instruction">
-        6. <b>Texto y exportación:</b> en vista superior agregar
-        ISS MIMIC, cambiar todo a gris, agrupar y exportar como .STL.
+        6. <b>Texto y exportación:</b>
+        en vista superior agregar ISS MIMIC,
+        cambiar todo a gris, agrupar y exportar como .STL.
       </div>
+
+    </div>
+
+    <div class="interactive">
+      <h4>📐 Herramientas de modelado</h4>
+
+      <p><b>Cubo:</b> figura geométrica utilizada para construir la base y las barras.</p>
+      <p><b>Cilindro:</b> figura utilizada para crear elementos circulares y perforaciones.</p>
+      <p><b>Hueco:</b> convierte una figura en una herramienta para retirar material de otra.</p>
+      <p><b>Agrupar:</b> combina figuras o aplica operaciones entre sólidos y huecos.</p>
+      <p><b>Duplicar:</b> genera una copia de un objeto para reutilizarlo.</p>
+      <p><b>Texto:</b> permite agregar letras y palabras al modelo.</p>
+    </div>
+
+    <div class="interactive quiz">
+      <h4>🧠 Comprueba lo aprendido</h4>
+      <p>¿Qué sucede cuando se agrupa una figura sólida con una figura configurada como Hueco?</p>
+
+      <button class="quiz-option" data-correct="true">
+        A) Se realiza una perforación en el sólido.
+      </button>
+
+      <button class="quiz-option" data-correct="false">
+        B) Se duplica automáticamente el sólido.
+      </button>
+
+      <button class="quiz-option" data-correct="false">
+        C) Se convierte el diseño en una imagen.
+      </button>
+
+      <div class="quiz-feedback"></div>
     </div>
 
     <div class="narration-box">
       <label>Voz para este módulo:</label>
       <br><br>
+
       <select class="voiceSelect">
         <option value="">Automática · español preferente</option>
       </select>
@@ -851,14 +1043,17 @@ footer{
         <button class="btn next-step" data-step="2">Siguiente módulo →</button>
       </div>
 
-      <p class="narration-status" id="status2" aria-live="polite">
+      <p class="narration-status" id="status2">
         Módulo listo para escuchar.
       </p>
     </div>
+
   </article>
 
-  <!-- MÓDULO 4 -->
+  <!-- PASO 4 -->
+
   <article class="panel step" id="step4">
+
     <div class="stephead">
       <div class="num">04</div>
       <div>
@@ -878,12 +1073,52 @@ footer{
         title="Paso 4: Ultimaker Cura"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="interactive">
+      <h4>⚙️ ¿Qué es el laminado 3D?</h4>
+
+      <p>
+        El laminado es el proceso mediante el cual un programa
+        transforma un modelo tridimensional en capas e instrucciones
+        que una impresora 3D puede interpretar.
+      </p>
+
+      <ul>
+        <li><b>Altura de capa:</b> determina el grosor de cada capa.</li>
+        <li><b>Relleno:</b> define la estructura interna del objeto.</li>
+        <li><b>Soportes:</b> ayudan a sostener determinadas geometrías.</li>
+        <li><b>Temperatura:</b> configura las condiciones de impresión.</li>
+        <li><b>Velocidad:</b> establece la rapidez de los movimientos.</li>
+        <li><b>Adhesión:</b> ayuda a mantener la pieza estable sobre la base.</li>
+      </ul>
+    </div>
+
+    <div class="interactive quiz">
+      <h4>🧠 Comprueba lo aprendido</h4>
+      <p>¿Cuál es la función principal de Ultimaker Cura?</p>
+
+      <button class="quiz-option" data-correct="false">
+        A) Crear cuentas de usuario.
+      </button>
+
+      <button class="quiz-option" data-correct="false">
+        B) Dibujar imágenes en dos dimensiones.
+      </button>
+
+      <button class="quiz-option" data-correct="true">
+        C) Preparar el modelo para la impresión 3D.
+      </button>
+
+      <div class="quiz-feedback"></div>
     </div>
 
     <div class="narration-box">
       <label>Voz para este módulo:</label>
       <br><br>
+
       <select class="voiceSelect">
         <option value="">Automática · español preferente</option>
       </select>
@@ -895,14 +1130,17 @@ footer{
         <button class="btn next-step" data-step="3">Siguiente módulo →</button>
       </div>
 
-      <p class="narration-status" id="status3" aria-live="polite">
+      <p class="narration-status" id="status3">
         Módulo listo para escuchar.
       </p>
     </div>
+
   </article>
 
-  <!-- MÓDULO 5 -->
+  <!-- PASO 5 -->
+
   <article class="panel step" id="step5">
+
     <div class="stephead">
       <div class="num">05</div>
       <div>
@@ -912,8 +1150,8 @@ footer{
     </div>
 
     <p>
-      Revisa cómo organizar los archivos STL y cómo realizar el ensamble
-      de las piezas impresas para completar el Mini ISS Mimic.
+      Revisa cómo organizar los archivos STL y cómo realizar
+      el ensamble de las piezas impresas para completar el Mini ISS Mimic.
     </p>
 
     <div class="video">
@@ -922,12 +1160,50 @@ footer{
         title="Paso 5: descarga STL y ensamble"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="interactive">
+      <h4>📦 Archivos y ensamble</h4>
+
+      <p>
+        El formato STL contiene la geometría de un modelo tridimensional
+        mediante una representación de su superficie.
+      </p>
+
+      <ul>
+        <li>Organiza los archivos de cada componente.</li>
+        <li>Identifica las piezas que forman el proyecto.</li>
+        <li>Comprueba la orientación de cada componente.</li>
+        <li>Revisa el ajuste de las piezas.</li>
+        <li>Sigue el orden de ensamble indicado en el proyecto.</li>
+      </ul>
+    </div>
+
+    <div class="interactive quiz">
+      <h4>🧠 Comprueba lo aprendido</h4>
+      <p>¿Qué contiene principalmente un archivo STL?</p>
+
+      <button class="quiz-option" data-correct="false">
+        A) Una grabación de audio.
+      </button>
+
+      <button class="quiz-option" data-correct="true">
+        B) La geometría de un modelo tridimensional.
+      </button>
+
+      <button class="quiz-option" data-correct="false">
+        C) Una presentación de diapositivas.
+      </button>
+
+      <div class="quiz-feedback"></div>
     </div>
 
     <div class="narration-box">
       <label>Voz para este módulo:</label>
       <br><br>
+
       <select class="voiceSelect">
         <option value="">Automática · español preferente</option>
       </select>
@@ -936,27 +1212,32 @@ footer{
         <button class="btn listen-step" data-step="4">▶ Escuchar</button>
         <button class="btn pause-step" data-step="4">Ⅱ Pausar</button>
         <button class="btn secondary stop-step" data-step="4">■ Detener</button>
-        <button class="btn next-step" data-step="4" disabled>Fin de la misión</button>
+        <button class="btn next-step" data-step="4">Fin de la misión</button>
       </div>
 
-      <p class="narration-status" id="status4" aria-live="polite">
+      <p class="narration-status" id="status4">
         Módulo listo para escuchar.
       </p>
     </div>
+
   </article>
 
 </section>
 
 <!-- RECURSOS -->
+
 <section id="recursos" class="panel">
+
   <div class="section-title">
     <span>ENLACES DE APOYO</span>
     <h2>Centro de recursos</h2>
-    <p>Accesos a las plataformas utilizadas durante la misión.</p>
+    <p>Accesos a las plataformas utilizadas durante la experiencia.</p>
   </div>
 
   <div class="links">
-    <a href="https://www.tinkercad.com/" target="_blank" rel="noopener">
+
+    <a href="https://www.tinkercad.com/"
+       target="_blank" rel="noopener">
       Tinkercad ↗
     </a>
 
@@ -965,10 +1246,13 @@ footer{
       Ultimaker Cura ↗
     </a>
 
-    <a href="https://github.com/" target="_blank" rel="noopener">
+    <a href="https://github.com/"
+       target="_blank" rel="noopener">
       GitHub ↗
     </a>
+
   </div>
+
 </section>
 
 </main>
@@ -977,7 +1261,8 @@ footer{
   MINI ISS MIMI · ANIMACIÓN · Proyecto educativo
 </footer>
 
-<!-- ASISTENTE FLOTANTE -->
+<!-- ASISTENTE -->
+
 <button id="shipButton"
   aria-label="Abrir asistente educativo"
   title="Asistente de misión">🚀</button>
@@ -989,71 +1274,163 @@ footer{
     <button id="closeChat" aria-label="Cerrar">×</button>
   </div>
 
-  <div class="chatbody" id="chatbody">
-    <div class="bubble bot">
-      ¡Hola! Soy el asistente educativo de Mini ISS Mimic.
-      🚀
+  <div class="chat-tools">
+    <span>● Sistema educativo activo</span>
+    <span id="currentModule">Módulo 1</span>
+  </div>
 
-      Puedo ayudarte con los módulos de construcción, Tinkercad,
-      modelado del llavero, archivos STL, Cura e impresión 3D.
+  <div class="chatbody" id="chatbody">
+
+    <div class="bubble bot">
+      ¡Hola! Soy el asistente educativo de MINI ISS MIMI. 🚀
+
+      Estoy aquí para ayudarte a comprender los temas de esta experiencia.
+
+      Puedes preguntarme sobre impresión 3D, Tinkercad, modelado,
+      figuras geométricas, medidas, perforaciones, archivos STL,
+      Ultimaker Cura, laminado y ensamble.
+
+      También puedo explicarte los procedimientos paso a paso
+      y ayudarte a repasar lo que aprendiste.
     </div>
+
   </div>
 
   <div class="suggestions">
-    <button type="button" data-question="Explícame esta escena">
-      Explícame esta escena
+
+    <button data-question="Explícame el módulo actual">
+      Módulo actual
     </button>
-    <button type="button" data-question="¿Cómo se construye el llavero?">
-      ¿Cómo se construye el llavero?
+
+    <button data-question="¿Qué es la impresión 3D?">
+      Impresión 3D
     </button>
-    <button type="button" data-question="¿Para qué sirve Cura?">
-      ¿Para qué sirve Cura?
+
+    <button data-question="¿Cómo funciona Tinkercad?">
+      Tinkercad
     </button>
-    <button type="button" data-question="¿Cómo exporto STL?">
-      ¿Cómo exporto STL?
+
+    <button data-question="Explícame el modelado del llavero">
+      Modelado
     </button>
-    <button type="button" data-question="¿Qué hago en este paso?">
-      ¿Qué hago en este paso?
+
+    <button data-question="¿Qué es un archivo STL?">
+      Archivos STL
     </button>
+
+    <button data-question="¿Para qué sirve Cura?">
+      Ultimaker Cura
+    </button>
+
+    <button data-question="Hazme una pregunta de repaso">
+      Pregunta de repaso
+    </button>
+
   </div>
 
   <form class="chatform" id="chatform">
+
     <input id="chatinput"
       autocomplete="off"
       placeholder="Escribe tu pregunta..."
       aria-label="Pregunta">
 
     <button type="submit">Enviar</button>
+
   </form>
+
 </aside>
 
 <script>
+
 /* =========================================
-   INFORMACIÓN DE LOS MÓDULOS Y NARRACIONES
+   BASE DE CONOCIMIENTOS
 ========================================= */
 
 const steps = [
-  {
-    title:"Impresión 3D",
-    text:"Bienvenido al primer módulo de la unidad dos, construcción del Mini ISS Mimic. En este paso conocerás cómo funciona la impresión 3D. Una impresora 3D transforma un modelo digital en un objeto físico mediante la fabricación por capas. Observa el video para conocer el proceso y familiarizarte con esta tecnología."
-  },
-  {
-    title:"Registro y primeros pasos en Tinkercad",
-    text:"En el segundo módulo conocerás Tinkercad, una plataforma de diseño tridimensional en línea. Observa cómo ingresar, crear o iniciar sesión en una cuenta y localizar el espacio de trabajo. Después podrás comenzar un proyecto nuevo y familiarizarte con las herramientas principales."
-  },
-  {
-    title:"Modelado del llavero",
-    text:"En el tercer módulo realizarás el modelado del llavero en Tinkercad. Primero prepara el proyecto y cambia su nombre a Llavero. Después utiliza cubos para crear la base y las barras, ajustando las medidas que aparecen en las indicaciones. Coloca los cilindros para formar el extremo y el orificio. Convierte el cilindro de perforación en Hueco, acomódalo y agrupa las figuras para realizar el corte. Finalmente agrega el texto ISS MIMIC, cambia el color a gris, agrupa el diseño y expórtalo en formato STL."
-  },
-  {
-    title:"Laminado en Ultimaker Cura",
-    text:"En el cuarto módulo prepararás el modelo para impresión 3D con Ultimaker Cura. Importa el archivo STL, revisa la orientación y la posición del objeto y observa los ajustes de laminado. El programa convierte el modelo en instrucciones que la impresora puede interpretar."
-  },
-  {
-    title:"Descarga de archivos STL y ensamble",
-    text:"En el quinto módulo revisarás la descarga y organización de los archivos STL y el ensamble de las piezas. Identifica cada componente, observa su orientación y sigue el procedimiento mostrado en el video para completar el Mini ISS Mimic. Con esto concluye la ruta de construcción."
-  }
+
+{
+  title:"Impresión 3D",
+
+  text:`Bienvenido al primer módulo de esta experiencia de MINI ISS MIMI.
+
+En este módulo conocerás cómo funciona la impresión 3D.
+
+Una impresora 3D transforma un modelo digital en un objeto físico mediante un proceso llamado fabricación aditiva.
+
+En este procedimiento el material se deposita progresivamente en capas hasta formar el objeto completo.
+
+La impresión 3D permite fabricar prototipos, herramientas, piezas mecánicas, modelos educativos y diferentes componentes.
+
+Observa el video para conocer el funcionamiento general de esta tecnología.`
+},
+
+{
+  title:"Registro y primeros pasos en Tinkercad",
+
+  text:`En este módulo conocerás Tinkercad, una plataforma de diseño tridimensional en línea.
+
+Aprenderás a ingresar a la plataforma, crear o iniciar sesión en una cuenta y localizar el espacio de trabajo.
+
+Tinkercad permite crear objetos utilizando figuras geométricas como cubos, cilindros, esferas y otras formas.
+
+También cuenta con herramientas para modificar dimensiones, posición, orientación y apariencia de los objetos.
+
+Estas herramientas serán necesarias para desarrollar el diseño del llavero.`
+},
+
+{
+  title:"Modelado del llavero",
+
+  text:`En este módulo realizarás el modelado del llavero en Tinkercad.
+
+Primero prepara el proyecto y cambia su nombre a Llavero.
+
+Después utiliza cubos para crear la base y las barras, ajustando las medidas indicadas.
+
+Coloca los cilindros para formar el extremo y el orificio.
+
+Utiliza la herramienta de rotación para orientar correctamente las figuras.
+
+Convierte el cilindro de perforación en Hueco y colócalo atravesando la pieza.
+
+Selecciona las figuras involucradas y utiliza Agrupar para aplicar la perforación.
+
+Finalmente agrega el texto ISS MIMIC, cambia el color a gris, agrupa el diseño y expórtalo en formato STL.`
+},
+
+{
+  title:"Laminado en Ultimaker Cura",
+
+  text:`En este módulo aprenderás a preparar el modelo para impresión 3D utilizando Ultimaker Cura.
+
+Primero importa el archivo STL.
+
+Después revisa su orientación, posición y dimensiones dentro del área de impresión.
+
+Configura los parámetros de impresión que correspondan al material y a la impresora.
+
+Entre ellos se encuentran la altura de capa, el relleno, la velocidad, la temperatura y los soportes.
+
+Finalmente realiza el laminado para convertir el modelo en instrucciones que la impresora pueda interpretar.`
+},
+
+{
+  title:"Descarga de archivos STL y ensamble",
+
+  text:`En este último módulo revisarás la descarga y organización de los archivos STL.
+
+Identifica cada componente del proyecto y reconoce su función.
+
+Después observa cómo se acomodan las piezas y cómo se realiza el ensamble del Mini ISS Mimic.
+
+Es importante verificar la orientación y el ajuste de cada componente.
+
+Con este procedimiento concluye la experiencia de aprendizaje.`
+}
+
 ];
+
 
 /* =========================================
    VARIABLES GENERALES
@@ -1066,80 +1443,117 @@ let seen = new Set();
 let runId = 0;
 let activeUtterance = null;
 
+
 /* =========================================
    PROGRESO
 ========================================= */
 
 function updateProgress(){
+
   const n = seen.size;
 
-  $("progress").style.width = (n / 5 * 100) + "%";
+  $("progress").style.width = (n/5*100)+"%";
+
   $("progressText").textContent =
-    n + " de 5 módulos explorados";
+    n+" de 5 módulos explorados";
 }
 
 function markStep(i){
+
+  if(i<0 || i>4) return;
+
   seen.add(i);
+
+  $("step"+(i+1)).classList.add("completed");
+
   updateProgress();
 }
 
 function highlight(){
+
   document.querySelectorAll(".step").forEach((element,i)=>{
+
     element.classList.toggle("active",i===current);
+
   });
+
+  $("currentModule").textContent =
+    "Módulo "+(current+1);
 }
 
 function scrollStep(i){
+
   const element = $("step"+(i+1));
 
   if(element){
+
     element.scrollIntoView({
       behavior:"smooth",
       block:"start"
     });
+
   }
 }
 
+
 /* =========================================
-   VOCES DISPONIBLES
+   VOCES
 ========================================= */
 
 function loadVoices(){
+
   if(!("speechSynthesis" in window)) return;
 
   const voices = speechSynthesis.getVoices();
 
   document.querySelectorAll(".voiceSelect").forEach(select=>{
+
     const oldValue = select.value;
 
     select.innerHTML =
       '<option value="">Automática · español preferente</option>';
 
     voices
-      .filter(voice=>/^es[-_]/i.test(voice.lang))
+      .filter(v=>/^es[-_]/i.test(v.lang))
       .forEach(voice=>{
+
         const option = document.createElement("option");
+
         option.value = voice.name;
-        option.textContent = voice.name + " (" + voice.lang + ")";
+
+        option.textContent =
+          voice.name+" ("+voice.lang+")";
+
         select.appendChild(option);
+
       });
 
-    if(oldValue) select.value = oldValue;
+    if(oldValue) select.value=oldValue;
+
   });
+
 }
 
-function chooseVoice(stepIndex){
+function chooseVoice(i){
+
   const voices = speechSynthesis.getVoices();
 
-  const select = document.querySelectorAll(".voiceSelect")[stepIndex];
+  const select =
+    document.querySelectorAll(".voiceSelect")[i];
+
   const selectedName = select ? select.value : "";
 
   if(selectedName){
-    const selected = voices.find(v=>v.name===selectedName);
+
+    const selected =
+      voices.find(v=>v.name===selectedName);
+
     if(selected) return selected;
+
   }
 
-  const spanish = voices.filter(v=>/^es[-_]/i.test(v.lang));
+  const spanish =
+    voices.filter(v=>/^es[-_]/i.test(v.lang));
 
   return spanish.find(v=>
     /^es-MX/i.test(v.lang) &&
@@ -1151,309 +1565,651 @@ function chooseVoice(stepIndex){
   )
   || spanish[0]
   || null;
+
 }
 
+
 /* =========================================
-   ESTADO DE NARRACIÓN
+   NARRACIÓN
 ========================================= */
 
 function setStatus(i,message){
-  const statusElement = $("status"+i);
 
-  if(statusElement){
-    statusElement.textContent = message;
-  }
+  const element=$("status"+i);
+
+  if(element) element.textContent=message;
+
 }
 
 function resetPauseButtons(){
+
   document.querySelectorAll(".pause-step").forEach(button=>{
-    button.textContent = "Ⅱ Pausar";
+
+    button.textContent="Ⅱ Pausar";
+
   });
+
 }
 
 function stopNarration(message){
+
   runId++;
 
   if("speechSynthesis" in window){
+
     speechSynthesis.cancel();
+
   }
 
-  activeUtterance = null;
+  activeUtterance=null;
+
   resetPauseButtons();
 
   if(message){
+
     setStatus(current,message);
+
   }
+
 }
 
-/* =========================================
-   REPRODUCIR MÓDULO
-========================================= */
-
 function speakCurrent(i){
+
   if(!("speechSynthesis" in window)){
+
     setStatus(i,"Tu navegador no tiene disponible la narración por voz.");
+
     return;
+
   }
 
   stopNarration();
 
-  current = Math.max(0,Math.min(4,i));
+  current=Math.max(0,Math.min(4,i));
 
   highlight();
   scrollStep(current);
 
-  const thisRun = ++runId;
+  const thisRun=++runId;
 
   const utterance =
     new SpeechSynthesisUtterance(steps[current].text);
 
-  activeUtterance = utterance;
+  activeUtterance=utterance;
 
-  const voice = chooseVoice(current);
+  const voice=chooseVoice(current);
 
-  utterance.lang = "es-MX";
+  utterance.lang="es-MX";
 
   if(voice){
-    utterance.voice = voice;
-    utterance.lang = voice.lang || "es-MX";
+
+    utterance.voice=voice;
+
+    utterance.lang=voice.lang || "es-MX";
+
   }
 
-  utterance.rate = .95;
-  utterance.pitch = 1;
-  utterance.volume = 1;
+  utterance.rate=.95;
+  utterance.pitch=1;
+  utterance.volume=1;
 
   resetPauseButtons();
 
   setStatus(
     current,
-    "Reproduciendo módulo "+(current+1)+" de 5: "+steps[current].title
+    "Reproduciendo módulo "+(current+1)+": "+steps[current].title
   );
 
-  utterance.onend = ()=>{
-    if(thisRun !== runId) return;
+  utterance.onend=()=>{
+
+    if(thisRun!==runId) return;
 
     markStep(current);
 
     setStatus(
       current,
       current===4
-        ? "¡Misión completada! Has escuchado los cinco módulos."
-        : "Módulo completado. Puedes continuar al siguiente."
+        ? "¡Experiencia completada!"
+        : "Módulo completado. Puedes continuar."
     );
 
-    activeUtterance = null;
+    activeUtterance=null;
+
     resetPauseButtons();
+
   };
 
-  utterance.onerror = event=>{
-    if(thisRun !== runId) return;
+  utterance.onerror=event=>{
 
-    if(event.error !== "canceled" &&
-       event.error !== "interrupted"){
+    if(thisRun!==runId) return;
+
+    if(event.error!=="canceled" &&
+       event.error!=="interrupted"){
+
       setStatus(
         current,
-        "No se pudo reproducir la voz. Prueba seleccionando otra voz."
+        "No se pudo reproducir la voz. Prueba otra voz."
       );
+
     }
 
-    activeUtterance = null;
+    activeUtterance=null;
+
     resetPauseButtons();
+
   };
 
   speechSynthesis.speak(utterance);
+
 }
 
+
 /* =========================================
-   BOTONES DE NARRACIÓN
+   CONTROLES DE NARRACIÓN
 ========================================= */
 
 document.querySelectorAll(".listen-step").forEach(button=>{
+
   button.addEventListener("click",()=>{
-    const i = Number(button.dataset.step);
-    speakCurrent(i);
+
+    speakCurrent(Number(button.dataset.step));
+
   });
+
 });
 
 document.querySelectorAll(".pause-step").forEach(button=>{
+
   button.addEventListener("click",()=>{
-    const i = Number(button.dataset.step);
+
+    const i=Number(button.dataset.step);
 
     if(!("speechSynthesis" in window)) return;
 
-    if(speechSynthesis.speaking && !speechSynthesis.paused){
+    if(speechSynthesis.speaking &&
+       !speechSynthesis.paused){
+
       speechSynthesis.pause();
-      button.textContent = "▶ Reanudar";
+
+      button.textContent="▶ Reanudar";
+
       setStatus(i,"Narración en pausa.");
+
     }
+
     else if(speechSynthesis.paused){
+
       speechSynthesis.resume();
-      button.textContent = "Ⅱ Pausar";
+
+      button.textContent="Ⅱ Pausar";
+
       setStatus(i,"Narración reanudada.");
+
     }
+
   });
+
 });
 
 document.querySelectorAll(".stop-step").forEach(button=>{
+
   button.addEventListener("click",()=>{
-    const i = Number(button.dataset.step);
-    current = i;
+
+    current=Number(button.dataset.step);
+
     stopNarration("Narración detenida.");
+
   });
+
 });
 
 document.querySelectorAll(".next-step").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const i = Number(button.dataset.step);
 
-    if(i>=4){
-      markStep(4);
-      setStatus(4,"¡Has llegado al final de la misión!");
-      return;
-    }
+  button.addEventListener("click",()=>{
+
+    const i=Number(button.dataset.step);
 
     markStep(i);
+
+    if(i>=4){
+
+      setStatus(4,"¡Has llegado al final de la experiencia!");
+
+      return;
+
+    }
+
     speakCurrent(i+1);
+
   });
+
 });
 
+
 /* =========================================
-   INICIO DE LA MISIÓN
+   INICIO
 ========================================= */
 
 $("startMission").addEventListener("click",()=>{
+
   speakCurrent(0);
+
 });
 
-/* =========================================
-   PROGRESO MANUAL
-========================================= */
-
 $("resetProgress").addEventListener("click",()=>{
+
   stopNarration();
 
   seen.clear();
+
+  document.querySelectorAll(".step").forEach(element=>{
+
+    element.classList.remove("completed");
+
+  });
+
   updateProgress();
 
   document.querySelectorAll(".narration-status").forEach(element=>{
-    element.textContent = "Módulo listo para escuchar.";
+
+    element.textContent="Módulo listo para escuchar.";
+
   });
 
-  current = 0;
+  current=0;
+
   highlight();
+
 });
 
-/* =========================================
-   CARGA DE VOCES
-========================================= */
-
 if("speechSynthesis" in window){
+
   loadVoices();
-  speechSynthesis.onvoiceschanged = loadVoices;
+
+  speechSynthesis.onvoiceschanged=loadVoices;
+
 }
 
 updateProgress();
 highlight();
 
+
 /* =========================================
-   ASISTENTE FLOTANTE
+   CUESTIONARIOS
+========================================= */
+
+document.querySelectorAll(".quiz").forEach(quiz=>{
+
+  const options=quiz.querySelectorAll(".quiz-option");
+
+  const feedback=quiz.querySelector(".quiz-feedback");
+
+  options.forEach(option=>{
+
+    option.addEventListener("click",()=>{
+
+      if(quiz.dataset.answered==="true") return;
+
+      quiz.dataset.answered="true";
+
+      const correct=option.dataset.correct==="true";
+
+      if(correct){
+
+        feedback.textContent=
+          "✓ ¡Respuesta correcta! Has comprendido el concepto.";
+
+        feedback.style.color="#62eaff";
+
+      }else{
+
+        feedback.textContent=
+          "✕ Esa no es la respuesta correcta. Revisa el contenido e inténtalo nuevamente en el repaso.";
+
+        feedback.style.color="#ff8dbb";
+
+      }
+
+      options.forEach(item=>{
+
+        item.disabled=true;
+
+      });
+
+    });
+
+  });
+
+});
+
+
+/* =========================================
+   ASISTENTE EDUCATIVO
 ========================================= */
 
 $("shipButton").addEventListener("click",()=>{
+
   $("chat").classList.toggle("open");
+
 });
 
 $("closeChat").addEventListener("click",()=>{
+
   $("chat").classList.remove("open");
+
 });
 
+
 /* =========================================
-   RESPUESTAS DEL ASISTENTE
+   FUNCIONES DE RESPUESTA
 ========================================= */
 
-function answer(question){
-  const q = question.toLowerCase();
+function normalize(text){
 
-  if(/escena|paso actual|este paso|módulo actual/.test(q)){
-    return "Estás explorando el módulo "+(current+1)+": "+steps[current].title+". "+steps[current].text;
-  }
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[¿?¡!.,;:]/g,"")
+    .trim();
 
-  if(/tinkercad|registr|cuenta|diseñ/.test(q)){
-    return "Tinkercad es una herramienta de diseño 3D en línea. Inicia sesión, entra a Tus diseños y crea un diseño nuevo para trabajar con formas básicas.";
-  }
-
-  if(/cubo|barra|rectáng|medida|llavero|cilindro/.test(q)){
-    return "Para el llavero de esta unidad: usa cubos para construir la base y las barras, ajusta las medidas indicadas en el módulo 3 y utiliza cilindros para formar el extremo y el orificio.";
-  }
-
-  if(/hueco|perfor|agujero|grupo|unir/.test(q)){
-    return "En Tinkercad, cambia el cilindro que servirá para perforar a la opción Hueco. Colócalo atravesando la pieza, selecciona las formas involucradas y utiliza Agrupar para aplicar el corte.";
-  }
-
-  if(/stl|export/.test(q)){
-    return "STL es el formato de modelo 3D que se exporta desde Tinkercad para abrirlo en un programa de laminado como Ultimaker Cura.";
-  }
-
-  if(/cura|laminad|g.?code|soporte/.test(q)){
-    return "Ultimaker Cura prepara el modelo para impresión: importa el STL, revisa la orientación y los ajustes de impresión y realiza el laminado para generar las instrucciones de la impresora.";
-  }
-
-  if(/impres|filamento|capa/.test(q)){
-    return "La impresión 3D fabrica un objeto físico a partir de un modelo digital, construyéndolo capa por capa.";
-  }
-
-  if(/ensam|armar|pieza|montar/.test(q)){
-    return "Para el ensamble, identifica las piezas descargadas e impresas y sigue el orden indicado en el proyecto. Revisa la orientación y el ajuste de cada pieza.";
-  }
-
-  if(/paso|módulo|ruta/.test(q)){
-    return "La ruta tiene cinco módulos: 1) impresión 3D, 2) Tinkercad, 3) modelado del llavero, 4) laminado en Cura y 5) descarga STL y ensamble.";
-  }
-
-  return "Puedo ayudarte con impresión 3D, Tinkercad, cubos, cilindros, Hueco, Agrupar, exportación STL, Ultimaker Cura y ensamble. ¿Sobre cuál tienes duda?";
 }
 
+function answer(question){
+
+  const q=normalize(question);
+
+  const module=steps[current];
+
+  /* SALUDOS */
+
+  if(/^(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|que tal)$/.test(q)){
+
+    return "¡Hola! 🚀 Bienvenido a MINI ISS MIMI. Estoy listo para ayudarte. Puedes preguntarme sobre cualquiera de los cinco módulos, pedir explicaciones o solicitar ejemplos.";
+  }
+
+  if(/gracias|muchas gracias/.test(q)){
+
+    return "¡Con gusto! 🚀 Estoy aquí para ayudarte a comprender cada tema de MINI ISS MIMI. Puedes seguir preguntándome cuando lo necesites.";
+  }
+
+  if(/quien eres|que eres|tu nombre/.test(q)){
+
+    return "Soy el asistente educativo de MINI ISS MIMI. Mi función es ayudarte a estudiar los conceptos y procedimientos de esta experiencia, explicarte herramientas y resolver tus dudas.";
+  }
+
+  /* CONTEXTO ACTUAL */
+
+  if(/modulo actual|paso actual|escena actual|este modulo|este paso|explicame esta escena/.test(q)){
+
+    return "Actualmente estás en el módulo "+(current+1)+": "+module.title+".\n\n"+module.text;
+  }
+
+  if(/cuantos modulos|cinco modulos|ruta de aprendizaje/.test(q)){
+
+    return "La experiencia está organizada en cinco módulos:\n\n1. Impresión 3D.\n2. Registro y primeros pasos en Tinkercad.\n3. Construcción y exportación del llavero.\n4. Laminado en Ultimaker Cura.\n5. Descarga de archivos STL y ensamble.";
+  }
+
+  /* IMPRESIÓN 3D */
+
+  if(/impresion 3d|impresora 3d|fabricacion aditiva/.test(q)){
+
+    return "La impresión 3D es un método de fabricación aditiva. Esto significa que un objeto se construye agregando material progresivamente, generalmente mediante capas.\n\nEl proceso comienza con un modelo digital. Después se prepara mediante un programa laminador y se generan instrucciones para la impresora.\n\nSe utiliza para fabricar prototipos, piezas, modelos educativos y componentes de diferentes tamaños.";
+  }
+
+  if(/filamento|pla|abs|petg|material de impresion/.test(q)){
+
+    return "El filamento es un material que se utiliza en determinadas impresoras 3D para fabricar objetos. Algunos materiales comunes son PLA, ABS y PETG.\n\nEl PLA es conocido por su facilidad de impresión y es frecuente en proyectos educativos. El ABS y el PETG tienen características diferentes de resistencia y comportamiento térmico.\n\nLa elección depende de la impresora, el diseño y el uso de la pieza.";
+  }
+
+  if(/capa|altura de capa/.test(q)){
+
+    return "Las capas son las secciones sucesivas que forman el objeto impreso. La altura de capa determina el grosor de cada una.\n\nUna altura menor puede proporcionar mayor detalle, pero normalmente aumenta el tiempo de impresión. Una altura mayor puede reducir el tiempo, aunque puede disminuir la resolución de algunos detalles.";
+  }
+
+  if(/fabricacion sustractiva|diferencia.*aditiva/.test(q)){
+
+    return "La fabricación aditiva construye un objeto agregando material, como ocurre en la impresión 3D. En cambio, la fabricación sustractiva obtiene una forma retirando material de una pieza original, por ejemplo mediante fresado o corte.";
+  }
+
+  /* TINKERCAD */
+
+  if(/tinkercad/.test(q)){
+
+    return "Tinkercad es una plataforma de Autodesk para crear modelos tridimensionales desde un navegador.\n\nEn esta experiencia se utiliza para construir el diseño del llavero.\n\nSus herramientas principales permiten:\n\n• Insertar figuras geométricas.\n• Cambiar dimensiones.\n• Mover y rotar objetos.\n• Duplicar figuras.\n• Utilizar sólidos y huecos.\n• Agrupar objetos.\n• Agregar texto.\n• Exportar archivos STL.";
+  }
+
+  if(/registr|iniciar sesion|crear cuenta|entrar a la plataforma/.test(q)){
+
+    return "Para comenzar en Tinkercad debes ingresar a su página oficial, seleccionar la opción de inicio de sesión o registro y seguir las instrucciones de la plataforma.\n\nUna vez dentro, puedes acceder a tus diseños y crear un proyecto nuevo para comenzar a modelar.";
+  }
+
+  if(/espacio de trabajo|plano de trabajo|rejilla/.test(q)){
+
+    return "El plano de trabajo es el área donde colocas y modificas las figuras tridimensionales. La cuadrícula facilita visualizar la posición y las dimensiones de los objetos.\n\nTambién puedes utilizar el cubo de vistas para cambiar entre perspectivas superior, frontal, lateral e isométrica.";
+  }
+
+  /* FIGURAS Y HERRAMIENTAS */
+
+  if(/cubo|figura geometrica|formas geometricas/.test(q)){
+
+    return "El cubo es una figura geométrica que puedes utilizar como base para construir objetos en Tinkercad.\n\nPuedes modificar su longitud, anchura y altura. También puedes duplicarlo, cambiar su posición y combinarlo con otras figuras.\n\nEn el llavero se utiliza para construir la base y las barras.";
+  }
+
+  if(/cilindro/.test(q)){
+
+    return "El cilindro es una figura tridimensional con dos bases circulares y una superficie lateral curva.\n\nEn el modelado del llavero se utiliza para formar elementos circulares y crear la perforación.\n\nPuedes modificar su tamaño y rotarlo para colocarlo en la orientación adecuada.";
+  }
+
+  if(/rotar|rotacion|girar/.test(q)){
+
+    return "La herramienta de rotación permite cambiar la orientación de una figura tridimensional.\n\nEn el proyecto del llavero se utiliza, por ejemplo, para colocar los cilindros en una posición horizontal. Debes revisar la vista del objeto para comprobar que esté correctamente orientado.";
+  }
+
+  if(/duplicar|copiar figura/.test(q)){
+
+    return "Duplicar permite crear una copia de una figura. Es útil cuando necesitas repetir elementos con dimensiones similares.\n\nEn el procedimiento del llavero se utiliza para reproducir las barras y los elementos de la base.";
+  }
+
+  if(/hueco|perforacion|agujero/.test(q)){
+
+    return "La opción Hueco permite utilizar una figura para retirar una parte de otro sólido.\n\nPara crear una perforación:\n\n1. Inserta la figura que utilizarás como herramienta.\n2. Cambia su configuración a Hueco.\n3. Colócala atravesando la pieza.\n4. Selecciona ambas figuras.\n5. Utiliza Agrupar.\n\nEl resultado será una abertura en el sólido.";
+  }
+
+  if(/agrupar|grupo|unir figuras/.test(q)){
+
+    return "La herramienta Agrupar permite combinar objetos seleccionados.\n\nCuando agrupas sólidos, estos se combinan en una misma forma. Cuando utilizas un objeto configurado como Hueco, este puede retirar material del sólido con el que se agrupa.\n\nEs una herramienta fundamental para realizar el diseño del llavero.";
+  }
+
+  if(/texto|letras|iss mimic/.test(q)){
+
+    return "La herramienta Texto permite agregar palabras o letras al modelo tridimensional.\n\nEn el proyecto se utiliza para colocar el texto ISS MIMIC sobre el llavero. Después puedes modificar su tamaño, posición y orientación, y agruparlo con las demás figuras.";
+  }
+
+  if(/medidas|milimetros|dimensiones|70|45|2 30/.test(q)){
+
+    return "Las dimensiones del procedimiento del llavero incluyen las siguientes medidas:\n\n• Base: 70 × 20 × 5 mm.\n• Rectángulo central: 5 mm de ancho por 7 mm de alto.\n• Barras: 45 × 5 × 7 mm.\n• Primer cilindro: 15 mm de largo × 5 mm.\n• Cilindro de perforación: 20 mm × 2.30 mm.\n\nEstas medidas corresponden a las indicaciones del procedimiento proporcionado en esta experiencia.";
+  }
+
+  if(/vista superior|vista frontal|vista lateral|cubo de vistas/.test(q)){
+
+    return "El cubo de vistas permite observar el modelo desde diferentes direcciones.\n\nLas vistas principales son:\n\n• Superior: muestra el objeto desde arriba.\n• Frontal: muestra la parte delantera.\n• Lateral: permite observar uno de los costados.\n• Isométrica: permite visualizar varias caras al mismo tiempo.\n\nEstas vistas ayudan a posicionar correctamente las figuras.";
+  }
+
+  /* STL */
+
+  if(/stl|exportar|exportacion|descargar modelo/.test(q)){
+
+    return "STL es un formato de archivo utilizado para representar la superficie de modelos tridimensionales.\n\nEn Tinkercad puedes exportar el diseño en formato STL para abrirlo después en un programa de laminado como Ultimaker Cura.\n\nEl archivo STL contiene la geometría del modelo, pero no incluye por sí mismo todos los parámetros necesarios para imprimirlo.";
+  }
+
+  if(/diferencia.*stl|stl.*gcode|g code/.test(q)){
+
+    return "STL y G-code tienen funciones diferentes.\n\nSTL contiene la geometría del modelo tridimensional.\n\nG-code contiene instrucciones de movimiento y operación que una impresora puede interpretar.\n\nEl laminador, como Cura, transforma el modelo preparado en instrucciones de impresión.";
+  }
+
+  /* CURA */
+
+  if(/cura|ultimaker/.test(q)){
+
+    return "Ultimaker Cura es un programa laminador que permite preparar modelos tridimensionales para imprimirlos.\n\nSu funcionamiento general es:\n\n1. Importar el archivo STL.\n2. Revisar la posición y orientación.\n3. Configurar los parámetros de impresión.\n4. Realizar el laminado.\n5. Generar el archivo de instrucciones correspondiente.\n\nCura ayuda a convertir un modelo digital en instrucciones para la impresora.";
+  }
+
+  if(/laminado|laminar|slicer/.test(q)){
+
+    return "El laminado es el proceso de dividir un modelo tridimensional en capas para calcular cómo debe fabricarse.\n\nEl programa considera la geometría, el material y los parámetros de impresión para generar las instrucciones correspondientes.";
+  }
+
+  if(/relleno|infill/.test(q)){
+
+    return "El relleno es la estructura interna que se genera dentro de una pieza impresa.\n\nSu porcentaje y patrón influyen en el consumo de material, el tiempo de impresión y las características mecánicas del objeto.";
+  }
+
+  if(/soportes|soporte/.test(q)){
+
+    return "Los soportes son estructuras temporales que ayudan a sostener partes de un modelo que sobresalen o presentan geometrías difíciles de imprimir.\n\nDespués de imprimir la pieza, estos soportes pueden retirarse según el diseño y el material utilizado.";
+  }
+
+  if(/temperatura/.test(q)){
+
+    return "La temperatura es un parámetro importante de impresión. Puede incluir la temperatura de la boquilla y de la cama de impresión.\n\nLos valores adecuados dependen del material, la impresora y las recomendaciones del fabricante.";
+  }
+
+  if(/velocidad/.test(q)){
+
+    return "La velocidad de impresión determina qué tan rápido se realizan los movimientos durante la fabricación.\n\nDebe configurarse de acuerdo con la impresora, el material y la calidad deseada.";
+  }
+
+  if(/adhesion|cama|base de impresion/.test(q)){
+
+    return "La adhesión a la cama de impresión ayuda a mantener estable la primera capa del objeto.\n\nUna buena preparación de la superficie y una nivelación adecuada ayudan a reducir problemas durante la impresión.";
+  }
+
+  /* ENSAMBLE */
+
+  if(/ensamble|ensamblar|armar|montar/.test(q)){
+
+    return "El ensamble consiste en unir las diferentes piezas que forman el proyecto.\n\nPara hacerlo correctamente:\n\n1. Identifica los componentes.\n2. Comprueba su orientación.\n3. Localiza las superficies de unión.\n4. Revisa que las piezas correspondan entre sí.\n5. Sigue el orden de ensamble mostrado en el video.\n\nEl objetivo es obtener el conjunto completo del Mini ISS Mimic.";
+  }
+
+  if(/organizar archivos|carpetas|archivos descargados/.test(q)){
+
+    return "Es recomendable organizar los archivos STL en carpetas identificadas para reconocer fácilmente cada componente.\n\nUtiliza nombres descriptivos y conserva los archivos originales para evitar confusiones durante la preparación e impresión.";
+  }
+
+  /* PREGUNTAS DE REPASO */
+
+  if(/pregunta de repaso|ponme a prueba|hazme una pregunta|examen/.test(q)){
+
+    const questions=[
+      "¿Qué significa fabricación aditiva?",
+      "¿Para qué sirve la herramienta Hueco en Tinkercad?",
+      "¿Qué información contiene un archivo STL?",
+      "¿Cuál es la función de Ultimaker Cura?",
+      "¿Qué significa agrupar figuras en Tinkercad?"
+    ];
+
+    const index=Math.floor(Math.random()*questions.length);
+
+    return "¡Vamos a repasar! 🧠\n\n"+questions[index]+"\n\nIntenta responder con tus propias palabras y después puedo ayudarte a revisar tu explicación.";
+  }
+
+  /* MÓDULOS */
+
+  if(/paso 1|modulo 1/.test(q)){
+
+    return steps[0].text;
+  }
+
+  if(/paso 2|modulo 2/.test(q)){
+
+    return steps[1].text;
+  }
+
+  if(/paso 3|modulo 3/.test(q)){
+
+    return steps[2].text;
+  }
+
+  if(/paso 4|modulo 4/.test(q)){
+
+    return steps[3].text;
+  }
+
+  if(/paso 5|modulo 5/.test(q)){
+
+    return steps[4].text;
+  }
+
+  /* AYUDA */
+
+  if(/ayuda|que puedes hacer|que sabes/.test(q)){
+
+    return "Puedo ayudarte con los siguientes temas:\n\n🚀 Impresión 3D y fabricación aditiva.\n💻 Tinkercad y registro.\n📐 Figuras geométricas y dimensiones.\n🔧 Cubos, cilindros, rotación y duplicación.\n🕳️ Huecos y agrupación.\n🔤 Texto y modelado.\n📦 Exportación y archivos STL.\n⚙️ Ultimaker Cura y laminado.\n🧩 Ensamble de piezas.\n🧠 Preguntas de repaso.\n\nTambién puedo explicarte el módulo en el que te encuentras.";
+  }
+
+  return "Interesante pregunta. 🚀 Puedo ayudarte con los contenidos de MINI ISS MIMI, especialmente impresión 3D, Tinkercad, modelado del llavero, figuras geométricas, perforaciones, archivos STL, Cura y ensamble.\n\nIntenta formular tu pregunta indicando el concepto o la herramienta que deseas comprender.";
+}
+
+
 /* =========================================
-   ENVIAR MENSAJE
+   ENVÍO DE MENSAJES
 ========================================= */
 
 function sendMessage(question){
-  const q = question.trim();
+
+  const q=question.trim();
 
   if(!q) return;
 
-  const userBubble = document.createElement("div");
-  userBubble.className = "bubble user";
-  userBubble.textContent = q;
+  const userBubble=document.createElement("div");
+
+  userBubble.className="bubble user";
+
+  userBubble.textContent=q;
 
   $("chatbody").appendChild(userBubble);
 
-  const botBubble = document.createElement("div");
-  botBubble.className = "bubble bot";
-  botBubble.textContent = answer(q);
+  const botBubble=document.createElement("div");
+
+  botBubble.className="bubble bot";
+
+  botBubble.textContent=answer(q);
 
   $("chatbody").appendChild(botBubble);
 
-  $("chatbody").scrollTop = $("chatbody").scrollHeight;
+  $("chatbody").scrollTop=$("chatbody").scrollHeight;
+
 }
 
 $("chatform").addEventListener("submit",event=>{
+
   event.preventDefault();
 
-  const input = $("chatinput");
-  const question = input.value.trim();
+  const input=$("chatinput");
+
+  const question=input.value.trim();
 
   if(!question) return;
 
   sendMessage(question);
-  input.value = "";
+
+  input.value="";
+
+  input.focus();
+
 });
 
 document.querySelectorAll(".suggestions button").forEach(button=>{
+
   button.addEventListener("click",()=>{
+
     sendMessage(button.dataset.question);
+
   });
+
 });
+
 </script>
 
 </body>
